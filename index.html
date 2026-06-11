@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="NovaMart is a modern static e-commerce storefront with featured products, quick cart actions, and responsive design.">
+    <meta name="keywords" content="ecommerce, online store, products, shopping cart, modern storefront">
+    <meta name="theme-color" content="#0f172a">
+    <meta property="og:title" content="NovaMart | Modern E-Commerce Store">
+    <meta property="og:description"
+        content="A polished, fully responsive static e-commerce experience built with HTML, CSS, and JavaScript.">
+    <title>NovaMart | Modern E-Commerce Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="home">
+    <header class="site-header">
+        <nav class="nav shell" aria-label="Primary">
+            <a class="brand" href="index.html" aria-label="NovaMart home">
+                <span class="brand__mark">N</span>
+                <span class="brand__text">NovaMart</span>
+            </a>
+            <div class="nav__search-wrap">
+                <label class="sr-only" for="site-search">Search products</label>
+                <input id="site-search" class="nav__search" type="search"
+                    placeholder="Search products, brands, categories" data-search-input>
+            </div>
+            <div class="nav__categories">
+                <button class="nav__categories-trigger" type="button" data-categories-toggle
+                    aria-expanded="false">Categories</button>
+                <div class="nav__categories-panel" data-categories-panel>
+                    <a href="products.html?category=Electronics">Electronics</a>
+                    <a href="products.html?category=Fashion">Fashion</a>
+                    <a href="products.html?category=Home">Home</a>
+                    <a href="products.html?category=Fitness">Fitness</a>
+                    <a href="products.html?category=Accessories">Accessories</a>
+                </div>
+            </div>
+            <div class="nav__actions">
+                <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle dark mode">
+                    <span data-theme-icon>◐</span>
+                </button>
+                <button class="icon-button icon-button--cart" type="button" data-cart-toggle
+                    aria-label="Open cart drawer">
+                    <span>Cart</span>
+                    <span class="cart-badge" data-cart-count>0</span>
+                </button>
+                <button class="nav__menu-toggle" type="button" data-menu-toggle aria-expanded="false"
+                    aria-label="Open menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+            <div class="nav__menu" data-mobile-menu>
+                <a href="index.html">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About Us</a>
+                <a href="contact.html">Contact</a>
+                <a href="cart.html">Cart</a>
+                <div class="nav__menu-categories">
+                    <p>Browse categories</p>
+                    <a href="products.html?category=Electronics">Electronics</a>
+                    <a href="products.html?category=Fashion">Fashion</a>
+                    <a href="products.html?category=Home">Home</a>
+                    <a href="products.html?category=Fitness">Fitness</a>
+                    <a href="products.html?category=Accessories">Accessories</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero shell reveal">
+            <div class="hero__content">
+                <span class="eyebrow">Summer launch collection</span>
+                <h1>Modern essentials for the way people actually shop.</h1>
+                <p>Discover a polished storefront experience with curated products, quick cart actions, smooth browsing,
+                    and responsive layouts that feel production-ready from the first click.</p>
+                <div class="hero__actions">
+                    <a class="button button--primary" href="products.html">Shop all products</a>
+                    <a class="button button--ghost" href="#featured">Explore featured deals</a>
+                </div>
+                <div class="hero__stats">
+                    <div><strong>12</strong><span>featured products</span></div>
+                    <div><strong>4.8/5</strong><span>average rating</span></div>
+                    <div><strong>24h</strong><span>shipping ready</span></div>
+                </div>
+            </div>
+            <div class="hero__visual">
+                <div class="hero__card hero__card--main">
+                    <span class="hero__tag">25% off today</span>
+                    <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=900&q=80"
+                        alt="Selected premium products on display">
+                </div>
+                <div class="hero__card hero__card--floating">
+                    <p>Fast checkout</p>
+                    <strong>Powered by LocalStorage</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="promo shell reveal">
+            <div>
+                <span class="eyebrow">Limited time offer</span>
+                <h2>Build your cart with premium picks across every category.</h2>
+            </div>
+            <a class="button button--dark" href="products.html">Browse the catalog</a>
+        </section>
+
+        <section class="shell section reveal" id="featured">
+            <div class="section__header">
+                <div>
+                    <span class="eyebrow">Featured products</span>
+                    <h2>Hand-picked items customers keep coming back for.</h2>
+                </div>
+                <a href="products.html">View all products</a>
+            </div>
+            <div class="filters" data-category-filters></div>
+            <div class="product-grid" data-product-grid data-product-limit="12"></div>
+        </section>
+
+        <section class="shell section reveal" id="categories">
+            <div class="section__header">
+                <div>
+                    <span class="eyebrow">Categories</span>
+                    <h2>Shop by collection.</h2>
+                </div>
+            </div>
+            <div class="category-grid">
+                <a class="category-card" href="products.html?category=Electronics"><span>Electronics</span>
+                    <p>Audio, wearables, and daily tech.</p>
+                </a>
+                <a class="category-card" href="products.html?category=Fashion"><span>Fashion</span>
+                    <p>Tailored essentials and elevated basics.</p>
+                </a>
+                <a class="category-card" href="products.html?category=Home"><span>Home</span>
+                    <p>Designed to make spaces feel complete.</p>
+                </a>
+                <a class="category-card" href="products.html?category=Fitness"><span>Fitness</span>
+                    <p>Gear that keeps up with your routine.</p>
+                </a>
+                <a class="category-card" href="products.html?category=Accessories"><span>Accessories</span>
+                    <p>Everyday carry and finishing touches.</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="shell section reveal">
+            <div class="section__header">
+                <div>
+                    <span class="eyebrow">Customer stories</span>
+                    <h2>Trusted by shoppers who want speed and style.</h2>
+                </div>
+            </div>
+            <div class="testimonial-grid">
+                <article class="testimonial-card">
+                    <p>"The cart drawer makes repeat shopping effortless, and the product pages feel as polished as a
+                        major retail brand."</p>
+                    <strong>Jordan M.</strong><span>Creative director</span>
+                </article>
+                <article class="testimonial-card">
+                    <p>"It loads fast, works beautifully on mobile, and the dark mode toggle gives it a premium finish."
+                    </p>
+                    <strong>Sana R.</strong><span>Product manager</span>
+                </article>
+                <article class="testimonial-card">
+                    <p>"A clean static build that still feels dynamic. The quick-view modal and cart behavior are
+                        exactly what I needed."</p>
+                    <strong>Leo T.</strong><span>Founder</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="shell section reveal">
+            <div class="newsletter">
+                <div>
+                    <span class="eyebrow">Newsletter</span>
+                    <h2>Get drop alerts, launch offers, and product highlights.</h2>
+                    <p>Frontend-only subscription form with instant confirmation feedback.</p>
+                </div>
+                <form class="newsletter__form" data-newsletter-form>
+                    <label class="sr-only" for="newsletter-email">Email address</label>
+                    <input id="newsletter-email" type="email" placeholder="Email address" required>
+                    <button class="button button--primary" type="submit">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer shell">
+        <div>
+            <div class="brand brand--footer">
+                <span class="brand__mark">N</span>
+                <span class="brand__text">NovaMart</span>
+            </div>
+            <p>Static e-commerce demo built for deployment on GitHub Pages, Netlify, or Vercel.</p>
+        </div>
+        <div class="footer__links">
+            <a href="products.html">Products</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html">Cart</a>
+        </div>
+    </footer>
+
+    <aside class="cart-drawer" data-cart-drawer aria-hidden="true">
+        <div class="cart-drawer__panel">
+            <div class="drawer__header">
+                <h2>Your cart</h2>
+                <button class="icon-button" type="button" data-cart-close aria-label="Close cart drawer">✕</button>
+            </div>
+            <div class="cart-drawer__items" data-cart-items></div>
+            <div class="cart-drawer__summary">
+                <div><span>Subtotal</span><strong data-cart-subtotal>$0.00</strong></div>
+                <a class="button button--primary button--full" href="cart.html">Go to cart</a>
+            </div>
+        </div>
+        <button class="cart-drawer__backdrop" type="button" data-cart-close aria-label="Close cart overlay"></button>
+    </aside>
+
+    <div class="modal" data-quick-view-modal aria-hidden="true">
+        <div class="modal__panel">
+            <button class="icon-button modal__close" type="button" data-modal-close
+                aria-label="Close quick view">✕</button>
+            <div class="modal__body" data-modal-content></div>
+        </div>
+    </div>
+
+    <div class="toast-region" aria-live="polite" aria-atomic="true" data-toast-region></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

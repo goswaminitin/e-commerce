@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Browse NovaMart products with search, category filters, quick-view previews, and cart actions.">
+    <title>Products | NovaMart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-page="products">
+    <header class="site-header">
+        <nav class="nav shell" aria-label="Primary">
+            <a class="brand" href="index.html"><span class="brand__mark">N</span><span
+                    class="brand__text">NovaMart</span></a>
+            <div class="nav__search-wrap"><label class="sr-only" for="site-search">Search products</label><input
+                    id="site-search" class="nav__search" type="search" placeholder="Search products, brands, categories"
+                    data-search-input></div>
+            <div class="nav__categories">
+                <button class="nav__categories-trigger" type="button" data-categories-toggle
+                    aria-expanded="false">Categories</button>
+                <div class="nav__categories-panel" data-categories-panel>
+                    <a href="products.html?category=Electronics">Electronics</a><a
+                        href="products.html?category=Fashion">Fashion</a><a
+                        href="products.html?category=Home">Home</a><a
+                        href="products.html?category=Fitness">Fitness</a><a
+                        href="products.html?category=Accessories">Accessories</a>
+                </div>
+            </div>
+            <div class="nav__actions">
+                <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle dark mode"><span
+                        data-theme-icon>◐</span></button>
+                <button class="icon-button icon-button--cart" type="button" data-cart-toggle
+                    aria-label="Open cart drawer"><span>Cart</span><span class="cart-badge"
+                        data-cart-count>0</span></button>
+                <button class="nav__menu-toggle" type="button" data-menu-toggle aria-expanded="false"
+                    aria-label="Open menu"><span></span><span></span><span></span></button>
+            </div>
+            <div class="nav__menu" data-mobile-menu>
+                <a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About Us</a><a
+                    href="contact.html">Contact</a><a href="cart.html">Cart</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-hero shell reveal">
+            <span class="eyebrow">Catalog</span>
+            <h1>Browse the full collection.</h1>
+            <p>Search, filter, preview, and add products directly to your cart without leaving the page.</p>
+        </section>
+
+        <section class="shell section reveal">
+            <div class="section__header">
+                <div>
+                    <span class="eyebrow">Filters</span>
+                    <h2>Shop by category.</h2>
+                </div>
+            </div>
+            <div class="filters" data-category-filters></div>
+            <div class="product-grid" data-product-grid data-product-limit="12"></div>
+        </section>
+    </main>
+
+    <footer class="footer shell">
+        <div>
+            <div class="brand brand--footer"><span class="brand__mark">N</span><span class="brand__text">NovaMart</span>
+            </div>
+            <p>Designed for static hosting and fast deployment.</p>
+        </div>
+        <div class="footer__links"><a href="about.html">About Us</a><a href="contact.html">Contact</a><a
+                href="cart.html">Cart</a></div>
+    </footer>
+
+    <aside class="cart-drawer" data-cart-drawer aria-hidden="true">
+        <div class="cart-drawer__panel">
+            <div class="drawer__header">
+                <h2>Your cart</h2><button class="icon-button" type="button" data-cart-close
+                    aria-label="Close cart drawer">✕</button>
+            </div>
+            <div class="cart-drawer__items" data-cart-items></div>
+            <div class="cart-drawer__summary">
+                <div><span>Subtotal</span><strong data-cart-subtotal>$0.00</strong></div><a
+                    class="button button--primary button--full" href="cart.html">Go to cart</a>
+            </div>
+        </div><button class="cart-drawer__backdrop" type="button" data-cart-close
+            aria-label="Close cart overlay"></button>
+    </aside>
+    <div class="modal" data-quick-view-modal aria-hidden="true">
+        <div class="modal__panel"><button class="icon-button modal__close" type="button" data-modal-close
+                aria-label="Close quick view">✕</button>
+            <div class="modal__body" data-modal-content></div>
+        </div>
+    </div>
+    <div class="toast-region" aria-live="polite" aria-atomic="true" data-toast-region></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
